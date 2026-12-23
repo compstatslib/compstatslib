@@ -83,6 +83,19 @@ test_that("Plotting 3D moderation with explicit zlim should not error", {
   expect_error(plot_moderation_3d(zlim = c(-5, 10)), NA)
 })
 
+test_that("Plotting 3D moderation omits NA outcomes when computing default zlim", {
+  d <- moderation_data
+  d$y[1] <- NA
+  result <- plot_moderation_3d(y ~ x * z, data = d)
+  zlim <- result$panel.args.common$zlim
+  expect_length(zlim, 2)
+  expect_true(all(is.finite(zlim)))
+  expect_lte(zlim[1], min(d$y, na.rm = TRUE))
+  expect_gte(zlim[2], max(d$y, na.rm = TRUE))
+  expect_lte(zlim[1], min(result$panel.args.common$z))
+  expect_gte(zlim[2], max(result$panel.args.common$z))
+})
+
 test_that("Plotting 3D moderation with multi-predictor formula and explicit iv/mod", {
   set.seed(2)
   df <- data.frame(

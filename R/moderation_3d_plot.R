@@ -164,7 +164,7 @@ plot_moderation_3d <- function(formula = y ~ x * z,
 
   grid[[dv]] <- predict(fit, grid)
 
-  if (is.null(zlim)) zlim <- range(c(data[[dv]], grid[[dv]]))
+  if (is.null(zlim)) zlim <- range(c(data[[dv]], grid[[dv]]), na.rm = TRUE)
 
   lattice::wireframe(
     reformulate(c(iv, mod), response = dv),
